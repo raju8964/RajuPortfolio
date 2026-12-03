@@ -5,7 +5,11 @@
 document.addEventListener("DOMContentLoaded", () => {
     // Load Modular Components
     loadHeader();
+    loadExperience();
     loadProjects();
+    loadCaseStudies();
+    loadServices();
+    loadAiMonetization();
     loadFooter();
 
     // Scroll Spy for Active Navigation Links
