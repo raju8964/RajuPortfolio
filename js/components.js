@@ -22,6 +22,7 @@ function loadHeader() {
                 </nav>
                 <div class="header-actions-desktop">
                     <a href="https://github.com/raju8964" target="_blank" class="header-social-btn" aria-label="GitHub">GitHub</a>
+                    <a href="https://drive.google.com/file/d/1r5TA0wpN_i-4z2NoOBwceH4_F2Qdtjz-/view?usp=sharing" target="_blank" class="header-social-btn" title="View Resume">📄 Resume</a>
                     <a href="#contact" class="btn-primary" style="padding: 8px 16px; font-size: 0.85rem;">Hire Me</a>
                 </div>
                 <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
@@ -62,7 +63,7 @@ function loadFooter() {
         <footer class="site-footer">
             <div class="footer-container">
                 <div class="footer-logo">RAJU<span>.ANDROID</span></div>
-                <p class="footer-text">© ${new Date().getFullYear()} Raju. Senior Android Engineer (6+ Years). Specializing in Kotlin, Jetpack Compose, Clean Architecture & IoT.</p>
+                <p class="footer-text">© ${new Date().getFullYear()} Raju Manjhi. Senior Android Engineer (6+ Years). Specializing in Kotlin, Jetpack Compose, Clean Architecture & IoT Hardware Integration.</p>
                 <ul class="footer-links">
                     <li><a href="#home" class="footer-link">Home</a></li>
                     <li><a href="#about" class="footer-link">About</a></li>
@@ -85,27 +86,28 @@ function loadExperience() {
     const experiences = [
         {
             role: "Senior Android Engineer",
-            company: "Enterprise Mobile Solutions (HP, Kodak & Photobooth Projects)",
+            company: "Enterprise Mobile Solutions (HP Sprocket, Kodak & Photobooth Projects)",
             date: "2021 — Present",
-            description: "Leading development, architectural modernization, and hardware integration for mission-critical enterprise applications deployed across global devices.",
+            description: "Contributing to architectural design, complex hardware integration, root-cause debugging, and performance optimization for mission-critical enterprise applications.",
             responsibilities: [
-                "Architected and maintained robust Android applications for HP, Kodak, and Photobooth systems, ensuring sub-second response times and 99.9% crash-free stability.",
-                "Engineered reliable Bluetooth LE and Classic communication layers for peripheral hardware device discovery, pairing, and real-time command dispatch.",
-                "Investigated complex production issues, tracing deep root causes in native bindings, memory leaks, and overlapping protocol queues.",
-                "Mentored junior engineers, established Clean Architecture and MVVM standards, and optimized performance profiles across diverse form factors."
+                "Contributed to production applications including HP Sprocket, Kodak, and Photobooth systems, ensuring high performance, low latency, and robust hardware reliability.",
+                "Multi-printer lifecycle management: Investigated and fixed printer switching crashes caused by improper cleanup and lingering references of previous printer instances.",
+                "Firmware update reliability: Investigated and resolved critical issues involving overlapping printer communication protocols during OTA firmware transfers.",
+                "Printer discovery optimization: Improved Bluetooth printer discovery and background pairing by optimizing concurrent searches and thread/resource management.",
+                "Mentored engineering peers, established robust MVVM and Clean Architecture patterns, and conducted profiling to eliminate ANRs and memory leaks."
             ],
-            tags: ["Kotlin", "Jetpack Compose", "MVVM", "Clean Architecture", "Bluetooth LE/Classic", "IoT", "Coroutines & Flow"]
+            tags: ["Kotlin", "Jetpack Compose", "MVVM", "Clean Architecture", "Bluetooth LE / Classic", "IoT", "Coroutines & Flow"]
         },
         {
             role: "Android Developer",
-            company: "Mobile Software & Product Engineering",
+            company: "Mobile Software & Product Engineering (Streamify & MyTalent Hunt)",
             date: "2018 — 2021",
-            description: "Designed, developed, and published scalable Android applications with custom UI flows, local databases, and RESTful API integrations.",
+            description: "Designed, developed, and published scalable production applications with custom UI flows, local persistence, and RESTful APIs.",
             responsibilities: [
-                "Developed end-to-end features using Kotlin and Java adhering to material design guidelines and lifecycle best practices.",
+                "Contributed to the development and publishing of Streamify and MyTalent Hunt on the Google Play Store.",
+                "Implemented end-to-end features using Kotlin and Java adhering to material design guidelines and lifecycle best practices.",
                 "Integrated Firebase services (Auth, Firestore, Cloud Messaging) and robust RESTful backends.",
-                "Implemented local caching with Room database and optimized UI layouts for seamless responsiveness across mobile and tablet screens.",
-                "Conducted rigorous unit testing, debugging, and performance profiling to eliminate jank and reduce APK footprint."
+                "Optimized local caching with Room database and ensured seamless responsiveness across mobile and tablet form factors."
             ],
             tags: ["Kotlin", "Java", "Android SDK", "Room Database", "Firebase", "REST APIs", "Hilt/Dagger"]
         }
@@ -146,39 +148,43 @@ function loadProjects() {
     const projects = [
         {
             title: "Streamify",
+            category: "Professional Work",
             status: "Launched • Play Store",
             statusClass: "status-launched",
-            description: "A media streaming and playback application launched on the Google Play Store, featuring smooth UI navigation, media handling, and responsive state management.",
+            description: "A media streaming and playback application launched on the Google Play Store. Contributed to robust media handling, responsive state management, and seamless UI navigation.",
             tags: ["Kotlin", "Jetpack Compose", "Media Player", "Google Play"],
             linkText: "View on Google Play",
             linkUrl: "https://play.google.com/store/apps/details?id=com.streamefy&hl=en_IN"
         },
         {
-            title: "Puzzle World (Mathez)",
-            status: "Launched • Play Store",
-            statusClass: "status-launched",
-            description: "An interactive puzzle and mathematical problem-solving game launched on the Google Play Store, built with Clean Architecture, Jetpack Compose, and smooth state handling.",
-            tags: ["Kotlin", "Jetpack Compose", "Clean Architecture", "Google Play"],
-            linkText: "View on Google Play",
-            linkUrl: "https://play.google.com/store/apps/details?id=com.mathez&hl=en_IN"
-        },
-        {
             title: "HP Sprocket",
+            category: "Professional Work",
             status: "Enterprise • Play Store",
-            statusClass: "status-launched",
-            description: "Official HP Sprocket mobile application for instant photo printing, Bluetooth hardware connectivity, peripheral device pairing, and custom photo editing workflows.",
+            statusClass: "status-enterprise",
+            description: "Official HP Sprocket mobile application for instant photo printing. Contributed to Bluetooth hardware connectivity, peripheral device pairing, and multi-printer lifecycle stability.",
             tags: ["Android SDK", "Bluetooth LE", "Hardware Integration", "HP Enterprise"],
             linkText: "View on Google Play",
             linkUrl: "https://play.google.com/store/apps/details?id=com.hp.impulse.sprocket&hl=en_IN"
         },
         {
             title: "MyTalent Hunt",
+            category: "Professional Work",
             status: "Launched • Play Store",
             statusClass: "status-launched",
-            description: "A talent discovery and showcase platform successfully published on the Google Play Store, built with robust Android architecture, responsive UI, and seamless user flows.",
+            description: "A talent discovery and showcase platform successfully published on the Google Play Store. Contributed to feature implementation, REST API integration, and responsive mobile architecture.",
             tags: ["Kotlin", "Jetpack Compose", "MVVM", "Google Play"],
             linkText: "View on Google Play",
             linkUrl: "https://play.google.com/store/apps/details?id=app.mytalenthunt.com&hl=en_IN"
+        },
+        {
+            title: "Puzzle World (Mathez)",
+            category: "Independent Project",
+            status: "Launched • Play Store",
+            statusClass: "status-launched",
+            description: "An interactive puzzle and mathematical problem-solving game independently built and launched on the Google Play Store using Clean Architecture and Jetpack Compose.",
+            tags: ["Kotlin", "Jetpack Compose", "Clean Architecture", "Google Play"],
+            linkText: "View on Google Play",
+            linkUrl: "https://play.google.com/store/apps/details?id=com.mathez&hl=en_IN"
         }
     ];
 
@@ -186,7 +192,10 @@ function loadProjects() {
         <div class="project-card">
             <div>
                 <div class="project-header">
-                    <h3 class="project-title">${p.title}</h3>
+                    <div>
+                        <span style="font-size: 0.75rem; color: var(--accent-blue); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px;">${p.category}</span>
+                        <h3 class="project-title">${p.title}</h3>
+                    </div>
                     <span class="project-status ${p.statusClass}">${p.status}</span>
                 </div>
                 <p class="project-desc">${p.description}</p>
@@ -208,7 +217,7 @@ function loadCaseStudies() {
 
     const caseStudies = [
         {
-            title: "1. Printer Switching & Stale Reference Resolution",
+            title: "1. Multi-Printer Lifecycle Management",
             badge: "Enterprise Architecture & Memory Management",
             problem: "Users switching between multiple Bluetooth printers in rapid succession experienced intermittent print failures, command routing to stale hardware sockets, and memory leaks.",
             investigation: "Traced Bluetooth connection lifecycles across view models and background services. Heap dumps revealed lingering references to old BluetoothSocket and peripheral GATT client instances that were never explicitly disconnected or cleared.",
@@ -226,8 +235,8 @@ function loadCaseStudies() {
             result: "Flawless OTA firmware updates with zero protocol collisions, successfully deployed across thousands of production enterprise devices."
         },
         {
-            title: "3. Parallelized Bluetooth Discovery & Resource Release",
-            badge: "Performance Optimization & UI Responsiveness",
+            title: "3. Printer Discovery & Background Pairing Optimization",
+            badge: "Performance Optimization & Thread Management",
             problem: "Initial Bluetooth peripheral discovery scan took up to 12 seconds, freezing UI thread responsiveness and causing ANRs on lower-end tablet hardware.",
             investigation: "Profiled CPU and thread activity using Android Studio Profiler. Discovered synchronous BluetoothAdapter.startDiscovery() calls blocking the main thread alongside exhaustive, unindexed service UUID matching loops.",
             rootCause: "Heavy blocking discovery routines executed on main-thread callbacks, combined with redundant object allocations during continuous broadcast receiver iterations.",
@@ -325,12 +334,12 @@ function loadAiMonetization() {
     container.innerHTML = `
         <div class="dual-grid">
             <div class="info-card">
-                <h3>🤖 AI & Model Context Protocol (MCP)</h3>
+                <h3>🤖 AI, Model Context Protocol (MCP) & LLMs</h3>
                 <p>
-                    Leveraging advanced AI-assisted development workflows and custom Model Context Protocol (MCP) integrations to accelerate architectural design, automate boilerplate code generation, and perform rigorous static analysis.
+                    Leveraging advanced AI-assisted engineering workflows and Model Context Protocol (MCP) integrations to accelerate system design, automate boilerplate generation, and perform rigorous static code analysis.
                 </p>
                 <p>
-                    Experienced in integrating large language models (LLMs) and local AI capabilities into mobile applications, ensuring secure prompt handling, efficient token management, and responsive asynchronous UX.
+                    Experienced in integrating large language models and on-device AI capabilities into mobile applications, ensuring secure prompt handling, efficient token management, and responsive asynchronous streams.
                 </p>
                 <div class="project-tags" style="margin-top: 1rem;">
                     <span class="project-tag">AI Prompt Engineering</span>
@@ -340,12 +349,12 @@ function loadAiMonetization() {
                 </div>
             </div>
             <div class="info-card">
-                <h3>🚀 Monetization & Google Play Publishing</h3>
+                <h3>🚀 Google Play Publishing & Optimization</h3>
                 <p>
                     Proven expertise in preparing, testing, and successfully publishing production-grade applications on the Google Play Console.
                 </p>
                 <p>
-                    Skilled in setting up ProGuard/R8 code obfuscation, App Bundle (AAB) optimization, Firebase Crashlytics telemetry, in-app purchases, and compliance with Google Play Store policies and privacy standards.
+                    Skilled in setting up ProGuard/R8 code obfuscation, App Bundle (AAB) optimization, Firebase Crashlytics telemetry, in-app purchases, and strict compliance with Google Play Store policies.
                 </p>
                 <div class="project-tags" style="margin-top: 1rem;">
                     <span class="project-tag">Google Play Console</span>
