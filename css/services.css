@@ -1,24 +1,24 @@
 /* ==========================================
-   Services, AI & Monetization Section Styles
+   Services Section Styles (Compact UX)
    ========================================== */
 
 .services-section {
-    padding: 100px 0;
+    padding: 64px 0;
     background-color: var(--bg-primary);
 }
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-    margin-top: 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
 }
 
 .service-card {
     background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    padding: 2.5rem;
+    padding: 1.75rem;
     transition: var(--transition);
     display: flex;
     flex-direction: column;
@@ -27,13 +27,13 @@
 
 .service-card:hover {
     border-color: var(--accent-blue);
-    transform: translateY(-5px);
+    transform: translateY(-3px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .service-icon {
-    width: 50px;
-    height: 50px;
+    width: 44px;
+    height: 44px;
     background-color: rgba(88, 166, 255, 0.1);
     border: 1px solid rgba(88, 166, 255, 0.3);
     border-radius: 10px;
@@ -41,35 +41,34 @@
     align-items: center;
     justify-content: center;
     color: var(--accent-blue);
-    font-size: 1.25rem;
-    margin-bottom: 1.5rem;
+    font-size: 1.15rem;
 }
 
 .service-title {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: var(--text-primary);
-    margin-bottom: 1rem;
+    margin-bottom: 0.6rem;
 }
 
 .service-desc {
     color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
 }
 
 .service-features {
     list-style: none;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
 }
 
 .service-features li {
     color: var(--text-secondary);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     padding-left: 1rem;
     position: relative;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.35rem;
 }
 
 .service-features li::before {
@@ -81,9 +80,9 @@
 
 /* Sprint Turnaround Tag */
 .sprint-tag {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    padding: 4px 10px;
+    padding: 3px 10px;
     border-radius: 50px;
     background-color: rgba(88, 166, 255, 0.12);
     color: var(--accent-blue);
@@ -93,47 +92,53 @@
 
 /* Consulting Disclaimer Note */
 .consulting-disclaimer {
-    margin-top: 3.5rem;
-    padding: 1.25rem 1.5rem;
+    margin-top: 2rem;
+    padding: 1rem 1.25rem;
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
-    font-size: 0.85rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
     color: var(--text-secondary);
-    line-height: 1.6;
+    line-height: 1.5;
     display: flex;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
 }
 
 /* AI & Monetization Grid */
 .dual-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2.5rem;
-    margin-top: 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
 }
 
 .info-card {
     background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    padding: 2.5rem;
+    padding: 1.75rem;
 }
 
 .info-card h3 {
-    font-size: 1.35rem;
+    font-size: 1.2rem;
     font-weight: 700;
     color: var(--text-primary);
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .info-card p {
     color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+    .services-section {
+        padding: 40px 0;
+    }
 }

@@ -1,24 +1,24 @@
 /* ==========================================
-   Projects Section Styles
+   Projects Section Styles (Scannable UX)
    ========================================== */
 
 .projects-section {
-    padding: 100px 0;
+    padding: 64px 0;
     background-color: var(--bg-primary);
 }
 
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    margin-top: 3rem;
+    gap: 1.75rem;
+    margin-top: 1.5rem;
 }
 
 .project-card {
     background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    padding: 2rem;
+    padding: 1.75rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -40,9 +40,9 @@
 }
 
 .project-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
     border-color: var(--accent-blue);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .project-card:hover::before {
@@ -53,22 +53,23 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 1rem;
+    margin-bottom: 0.85rem;
 }
 
 .project-title {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     font-weight: 700;
     color: var(--text-primary);
 }
 
 .project-status {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 600;
     padding: 4px 10px;
     border-radius: 50px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    white-space: nowrap;
 }
 
 .status-launched {
@@ -91,22 +92,22 @@
 
 .project-desc {
     color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
 }
 
 .project-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
 }
 
 .project-tag {
     background-color: var(--bg-card);
     color: var(--text-secondary);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     padding: 4px 10px;
     border-radius: 6px;
     border: 1px solid var(--border-color);
@@ -116,14 +117,14 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding-top: 1rem;
+    padding-top: 0.85rem;
     border-top: 1px solid var(--border-color);
 }
 
 .project-link {
     color: var(--accent-blue);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
     display: inline-flex;
     align-items: center;
@@ -144,10 +145,10 @@
 
 .project-highlights {
     list-style: none;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.5rem;
 }
 
 .project-highlights li {
@@ -162,7 +163,7 @@
 
 /* Yarru Media Showcase Banner */
 .yarru-media-container {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     display: flex;
     flex-direction: column;
 }
@@ -180,38 +181,6 @@
 
 .yarru-banner-img:hover {
     border-color: var(--accent-blue);
-    transform: translateY(-2px);
-}
-    border-radius: 6px;
-    border: 1px solid var(--border-color);
-    transition: var(--transition);
-}
-
-.yarru-gallery-img:hover {
-    border-color: var(--accent-blue);
-    transform: scale(1.02);
-}
-
-/* Gameplay GIF / Screenshot Placeholder Frame */
-.media-preview-placeholder {
-    width: 100%;
-    height: 140px;
-    background-color: var(--bg-primary);
-    border: 1px dashed var(--border-color);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-secondary);
-    font-size: 0.88rem;
-    font-weight: 500;
-    margin-bottom: 1.5rem;
-    transition: var(--transition);
-}
-
-.media-preview-placeholder:hover {
-    border-color: var(--accent-blue);
-    color: var(--accent-blue);
 }
 
 @media (min-width: 769px) {
@@ -221,6 +190,9 @@
 }
 
 @media (max-width: 768px) {
+    .projects-section {
+        padding: 40px 0;
+    }
     .projects-grid {
         grid-template-columns: 1fr;
     }

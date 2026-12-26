@@ -1,45 +1,66 @@
 /* ==========================================
-   Engineering Case Studies Section Styles
+   Engineering Case Studies Section Styles (Accordion UX)
    ========================================== */
 
 .case-studies-section {
-    padding: 100px 0;
+    padding: 64px 0;
     background-color: var(--bg-secondary);
     border-top: 1px solid var(--border-color);
     border-bottom: 1px solid var(--border-color);
 }
 
-.case-studies-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    margin-top: 3rem;
+.case-studies-accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
 }
 
-.case-study-card {
+.case-accordion-item {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 2.5rem;
+    border-radius: 12px;
+    overflow: hidden;
     transition: var(--transition);
 }
 
-.case-study-card:hover {
+.case-accordion-item[open] {
     border-color: var(--accent-blue);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
-.case-study-header {
+.case-accordion-summary {
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    list-style: none;
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
+    align-items: center;
+    user-select: none;
     gap: 1rem;
 }
 
+.case-accordion-summary::-webkit-details-marker {
+    display: none;
+}
+
+.case-summary-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.case-summary-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
 .case-study-title {
-    font-size: 1.5rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: var(--text-primary);
 }
@@ -48,34 +69,62 @@
     background-color: rgba(88, 166, 255, 0.1);
     border: 1px solid rgba(88, 166, 255, 0.3);
     color: var(--accent-blue);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    padding: 4px 12px;
+    padding: 3px 10px;
     border-radius: 50px;
     letter-spacing: 0.5px;
 }
 
+.case-impact-line {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.case-impact-icon {
+    color: var(--accent-cyan);
+    font-weight: 700;
+}
+
+.case-accordion-icon {
+    font-size: 0.8rem;
+    color: var(--accent-blue);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+}
+
+.case-accordion-item[open] .case-accordion-icon {
+    transform: rotate(180deg);
+}
+
+.case-study-body {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    border-top: 1px solid rgba(48, 54, 61, 0.5);
+    margin-top: 0.25rem;
+    padding-top: 1.25rem;
+}
+
 .case-steps {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
 }
 
 .case-step {
     background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 1.25rem;
+    border-radius: 8px;
+    padding: 1rem;
 }
 
 .case-step h4 {
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     color: var(--accent-blue);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -83,7 +132,7 @@
 
 .case-step p {
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     line-height: 1.6;
 }
 
@@ -94,4 +143,10 @@
 
 .case-step-result h4 {
     color: var(--accent-cyan);
+}
+
+@media (max-width: 768px) {
+    .case-studies-section {
+        padding: 40px 0;
+    }
 }

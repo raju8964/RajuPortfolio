@@ -231,7 +231,7 @@ function loadProjects() {
     `).join('');
 }
 
-// Load Engineering Case Studies Component
+// Load Engineering Case Studies Component (Collapsible Accordions for One-Line Reader UX)
 function loadCaseStudies() {
     const container = document.getElementById("case-studies-container");
     if (!container) return;
@@ -239,7 +239,8 @@ function loadCaseStudies() {
     const caseStudies = [
         {
             title: "1. Multi-Printer Lifecycle Management",
-            badge: "Enterprise Architecture & Memory Management",
+            badge: "Enterprise Architecture & Memory",
+            impactSummary: "Eliminated 100% of stale socket routing errors and reduced memory footprint by 35% during rapid multi-printer switching.",
             problem: "Users switching between multiple Bluetooth printers in rapid succession experienced intermittent print failures, command routing to stale hardware sockets, and memory leaks.",
             investigation: "Traced Bluetooth connection lifecycles across view models and background services. Heap dumps revealed lingering references to old BluetoothSocket and peripheral GATT client instances that were never explicitly disconnected or cleared.",
             rootCause: "Lack of centralized connection state management; previous socket instances remained active in memory and retained active output stream references even after UI navigation away from the printer setup screen.",
@@ -249,6 +250,7 @@ function loadCaseStudies() {
         {
             title: "2. Firmware Update Protocol Overlap Prevention",
             badge: "Concurrency & Hardware Protocols",
+            impactSummary: "Achieved 100% reliable OTA firmware transfers across thousands of enterprise devices by preventing packet collisions.",
             problem: "During over-the-air (OTA) firmware updates on IoT peripherals, concurrent status polling and command packets clashed with flashing data blocks, leading to dropped frames and bricked update states.",
             investigation: "Analyzed packet logs and coroutine dispatcher traces. Discovered race conditions where periodic background status queries were dispatched on Dispatchers.IO simultaneously with heavy chunked binary write streams.",
             rootCause: "Unsynchronized execution queues between background monitoring workers and active firmware transfer coroutines sharing the same Bluetooth GATT characteristic channel without mutual exclusion.",
@@ -257,7 +259,8 @@ function loadCaseStudies() {
         },
         {
             title: "3. Printer Discovery & Background Pairing Optimization",
-            badge: "Performance Optimization & Thread Management",
+            badge: "Performance & Thread Management",
+            impactSummary: "Reduced peripheral discovery time from 12s to under 2.5s and eliminated 100% of main-thread UI jank/ANRs.",
             problem: "Initial Bluetooth peripheral discovery scan took up to 12 seconds, freezing UI thread responsiveness and causing ANRs on lower-end tablet hardware.",
             investigation: "Profiled CPU and thread activity using Android Studio Profiler. Discovered synchronous BluetoothAdapter.startDiscovery() calls blocking the main thread alongside exhaustive, unindexed service UUID matching loops.",
             rootCause: "Heavy blocking discovery routines executed on main-thread callbacks, combined with redundant object allocations during continuous broadcast receiver iterations.",
@@ -267,36 +270,46 @@ function loadCaseStudies() {
     ];
 
     container.innerHTML = `
-        <div class="case-studies-grid">
-            ${caseStudies.map(cs => `
-                <div class="case-study-card">
-                    <div class="case-study-header">
-                        <h3 class="case-study-title">${cs.title}</h3>
-                        <span class="case-study-badge">${cs.badge}</span>
+        <div class="case-studies-accordion-list">
+            ${caseStudies.map((cs, idx) => `
+                <details class="case-accordion-item" ${idx === 0 ? 'open' : ''}>
+                    <summary class="case-accordion-summary">
+                        <div class="case-summary-content">
+                            <div class="case-summary-title-row">
+                                <h3 class="case-study-title">${cs.title}</h3>
+                                <span class="case-study-badge">${cs.badge}</span>
+                            </div>
+                            <div class="case-impact-line">
+                                <span class="case-impact-icon">🚀 Impact:</span> ${cs.impactSummary}
+                            </div>
+                        </div>
+                        <span class="case-accordion-icon">▼</span>
+                    </summary>
+                    <div class="case-study-body">
+                        <div class="case-steps">
+                            <div class="case-step">
+                                <h4>🔍 Problem</h4>
+                                <p>${cs.problem}</p>
+                            </div>
+                            <div class="case-step">
+                                <h4>🔬 Investigation</h4>
+                                <p>${cs.investigation}</p>
+                            </div>
+                            <div class="case-step">
+                                <h4>⚙️ Root Cause</h4>
+                                <p>${cs.rootCause}</p>
+                            </div>
+                            <div class="case-step">
+                                <h4>💡 Solution</h4>
+                                <p>${cs.solution}</p>
+                            </div>
+                        </div>
+                        <div class="case-step case-step-result" style="margin-top: 1.25rem;">
+                            <h4>🚀 Result & Impact Details</h4>
+                            <p>${cs.result}</p>
+                        </div>
                     </div>
-                    <div class="case-steps">
-                        <div class="case-step">
-                            <h4>🔍 Problem</h4>
-                            <p>${cs.problem}</p>
-                        </div>
-                        <div class="case-step">
-                            <h4>🔬 Investigation</h4>
-                            <p>${cs.investigation}</p>
-                        </div>
-                        <div class="case-step">
-                            <h4>⚙️ Root Cause</h4>
-                            <p>${cs.rootCause}</p>
-                        </div>
-                        <div class="case-step">
-                            <h4>💡 Solution</h4>
-                            <p>${cs.solution}</p>
-                        </div>
-                    </div>
-                    <div class="case-step case-step-result" style="margin-top: 1.5rem;">
-                        <h4>🚀 Result & Impact</h4>
-                        <p>${cs.result}</p>
-                    </div>
-                </div>
+                </details>
             `).join('')}
         </div>
     `;
