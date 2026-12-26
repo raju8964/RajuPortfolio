@@ -18,6 +18,7 @@ function loadHeader() {
                     <a href="#projects" class="nav-link">Projects</a>
                     <a href="#case-studies" class="nav-link">Case Studies</a>
                     <a href="#services" class="nav-link">Services</a>
+                    <a href="#faq" class="nav-link">FAQ</a>
                     <a href="#contact" class="nav-link">Contact</a>
                 </nav>
                 <div class="header-actions-desktop">
@@ -70,6 +71,7 @@ function loadFooter() {
                     <li><a href="#experience" class="footer-link">Experience</a></li>
                     <li><a href="#projects" class="footer-link">Projects</a></li>
                     <li><a href="#case-studies" class="footer-link">Case Studies</a></li>
+                    <li><a href="#faq" class="footer-link">FAQ</a></li>
                     <li><a href="https://github.com/raju8964" target="_blank" class="footer-link">GitHub</a></li>
                     <li><a href="#contact" class="footer-link">Contact</a></li>
                 </ul>
@@ -485,6 +487,51 @@ function loadAiMonetization() {
                     <span class="project-tag">AAB Optimization</span>
                 </div>
             </div>
+        </div>
+    `;
+}
+
+// Load FAQ Component
+function loadFaq() {
+    const container = document.getElementById("faq-container");
+    if (!container) return;
+
+    const faqs = [
+        {
+            q: "How does the async-first workflow work, and are live calls available?",
+            a: "Project scoping begins asynchronously via written specs, logcat diagnostics, or quick video walkthroughs (e.g., Loom) for fast triage and turnaround. Once scope and technical requirements are aligned, live kickoff or sync calls are available as needed throughout the engagement."
+        },
+        {
+            q: "Do you support white-label consulting and NDA agreements for agencies?",
+            a: "Yes. All white-label engineering and agency overflow work strictly respects non-disclosure agreements (NDAs) and intellectual property (IP) boundaries. Code, commit history, and documentation are delivered cleanly under your team's branding and governance."
+        },
+        {
+            q: "Can you handle monetization and app growth beyond core Android code?",
+            a: "Absolutely. Consulting capabilities extend beyond native Kotlin architecture to include AdMob mediation cleanup, Google Play Billing (IAP) integration, and Meta Ads (App Promotion) campaign readiness—demonstrated in full-cycle production releases like Yarru: Math & Puzzle Games."
+        },
+        {
+            q: "What access or materials are required to start a Play Store Rescue or BLE Audit?",
+            a: "For Play Store Rescue, access to Play Console user roles, crash stack traces (Crashlytics/ANR logs), or repository access is requested. For BLE/IoT Audits, sample Logcat traces, peripheral GATT specs, or sample hardware units allow for immediate diagnostic reviews."
+        },
+        {
+            q: "What are the typical sprint timelines and engagement formats?",
+            a: "Fixed-scope engineering sprints typically run between 3 to 7 days for targeted audits, crash triage, policy fixes, or billing updates. Retainer and team-augmentation engagements are also available for multi-week feature builds and architectural oversight."
+        }
+    ];
+
+    container.innerHTML = `
+        <div class="faq-grid">
+            ${faqs.map((faq, index) => `
+                <details class="faq-item" ${index === 0 ? 'open' : ''}>
+                    <summary class="faq-question">
+                        <span>${faq.q}</span>
+                        <span class="faq-icon">▼</span>
+                    </summary>
+                    <div class="faq-answer">
+                        ${faq.a}
+                    </div>
+                </details>
+            `).join('')}
         </div>
     `;
 }

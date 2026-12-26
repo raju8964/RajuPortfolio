@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loadCaseStudies();
     loadServices();
     loadAiMonetization();
+    loadFaq();
     loadFooter();
 
     // Setup Copy Checklist for Contact Section
