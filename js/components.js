@@ -281,47 +281,150 @@ function loadCaseStudies() {
     `;
 }
 
-// Load Freelance Services Component
+// Load Freelance Services & Consulting Component
 function loadServices() {
     const container = document.getElementById("services-container");
     if (!container) return;
 
-    const services = [
+    const fixedScopeSprints = [
+        {
+            icon: "🔌",
+            title: "BLE / IoT & Hardware Reliability Audit",
+            tag: "Scope-based / 3-5 days",
+            description: "Async diagnostic and code review covering pairing stability, firmware lifecycle management, and log review for connected hardware.",
+            features: [
+                "Bluetooth pairing & reconnection logic audit",
+                "Firmware lifecycle & OTA update review",
+                "Bluetooth packet & Logcat diagnostic analysis",
+                "Async PR review & architecture recommendations"
+            ]
+        },
+        {
+            icon: "🚨",
+            title: "Play Store Rescue & Release Fix",
+            tag: "Fixed-scope / 3-7 days",
+            description: "Rapid triage and remediation for release-blocking crashes, Play Console policy rejections, and Google Play Billing updates.",
+            features: [
+                "ANR & critical production crash stack trace triage",
+                "Google Play Billing SDK version migration & verification",
+                "Policy compliance & rejection remediation",
+                "ProGuard/R8 obfuscation & release build sanity check"
+            ]
+        },
+        {
+            icon: "💰",
+            title: "AdMob & IAP Monetization Sprint",
+            tag: "Fixed-scope / 3-5 days",
+            description: "Monetization auditing and implementation cleanup for ad mediation, in-app purchases, and entitlement verification.",
+            features: [
+                "AdMob placement & mediation waterfall cleanup",
+                "In-App Purchase (IAP) billing verification & error handling",
+                "Monetization QA checklist & entitlement validation",
+                "Ad loading state & user experience optimization"
+            ]
+        }
+    ];
+
+    const coreServices = [
         {
             icon: "📱",
             title: "Custom Android App Development",
             description: "End-to-end development of high-performance native Android apps using Kotlin, Jetpack Compose, and Clean Architecture.",
-            features: ["Modern UI with Jetpack Compose", "MVVM & Clean Architecture", "Robust offline-first data persistence", "REST API & GraphQL integration"]
+            features: [
+                "Modern UI with Jetpack Compose",
+                "MVVM & Clean Architecture",
+                "Robust offline-first data persistence",
+                "REST API & GraphQL integration"
+            ]
         },
         {
             icon: "⚡",
             title: "Performance & Bug Fixing",
             description: "Deep diagnostic audits to resolve memory leaks, UI jank, ANRs, and crashes in existing Android codebases.",
-            features: ["Profiler & LeakCanary analysis", "ANR & crash stack trace resolution", "Memory footprint reduction", "Startup time optimization"]
+            features: [
+                "Profiler & LeakCanary analysis",
+                "ANR & crash stack trace resolution",
+                "Memory footprint reduction",
+                "Startup time optimization"
+            ]
         },
         {
-            icon: "🔌",
-            title: "Bluetooth & IoT Integration",
-            description: "Specialized hardware integration connecting Android apps to external BLE/Classic peripherals, printers, and IoT devices.",
-            features: ["Custom GATT server/client setup", "Firmware update (OTA) integration", "Peripheral discovery optimization", "Stable connection recovery logic"]
+            icon: "🤝",
+            title: "White-Label & Async Engineering",
+            description: "Seamless white-label integration for agencies and hardware teams requiring senior Android expertise on demand.",
+            features: [
+                "Async PR reviews & clean code delivery",
+                "Comprehensive technical documentation & video demos",
+                "Strict NDA & IP ownership compliance",
+                "Direct Slack / GitHub issue collaboration"
+            ]
         }
     ];
 
     container.innerHTML = `
-        <div class="services-grid">
-            ${services.map(s => `
-                <div class="service-card">
-                    <div>
-                        <div class="service-icon">${s.icon}</div>
-                        <h3 class="service-title">${s.title}</h3>
-                        <p class="service-desc">${s.description}</p>
-                        <ul class="service-features">
-                            ${s.features.map(f => `<li>${f}</li>`).join('')}
-                        </ul>
+        <!-- Fixed-Scope Consulting Sprints Sub-Section -->
+        <div style="margin-bottom: 3.5rem;">
+            <div style="margin-bottom: 2rem;">
+                <h3 style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 10px;">
+                    ⚡ Fixed-Scope Consulting Sprints
+                </h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; max-width: 800px; line-height: 1.6;">
+                    Targeted, rapid-turnaround engineering sprints delivered asynchronously with zero meeting overhead. Ideal for urgent fixes, audits, and release blockers.
+                </p>
+            </div>
+            <div class="services-grid">
+                ${fixedScopeSprints.map(s => `
+                    <div class="service-card">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; gap: 10px; flex-wrap: wrap;">
+                                <div class="service-icon">${s.icon}</div>
+                                <span class="sprint-tag">${s.tag}</span>
+                            </div>
+                            <h3 class="service-title">${s.title}</h3>
+                            <p class="service-desc">${s.description}</p>
+                            <ul class="service-features">
+                                ${s.features.map(f => `<li>${f}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <a href="#contact" class="btn-secondary" style="width: 100%; text-align: center; margin-top: 1rem;">Book Sprint</a>
                     </div>
-                    <a href="#contact" class="btn-secondary" style="width: 100%; text-align: center; margin-top: 1rem;">Inquire Now</a>
-                </div>
-            `).join('')}
+                `).join('')}
+            </div>
+        </div>
+
+        <!-- Core Services Sub-Section -->
+        <div>
+            <div style="margin-bottom: 2rem;">
+                <h3 style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 10px;">
+                    🛠️ White-Label & Core Capabilities
+                </h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; max-width: 800px; line-height: 1.6;">
+                    End-to-end Android engineering support for long-term engagements, feature development, and team augmentation.
+                </p>
+            </div>
+            <div class="services-grid">
+                ${coreServices.map(s => `
+                    <div class="service-card">
+                        <div>
+                            <div class="service-icon">${s.icon}</div>
+                            <h3 class="service-title">${s.title}</h3>
+                            <p class="service-desc">${s.description}</p>
+                            <ul class="service-features">
+                                ${s.features.map(f => `<li>${f}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <a href="#contact" class="btn-secondary" style="width: 100%; text-align: center; margin-top: 1rem;">Inquire Now</a>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+
+        <!-- Consulting Disclaimer Note -->
+        <div class="consulting-disclaimer">
+            <span style="font-size: 1rem;">🔒</span>
+            <div>
+                <strong>Notice on NDA & Enterprise References:</strong> Enterprise and brand references reflect prior engineering experience. Active freelance and consulting engagements strictly follow NDA and code/IP ownership boundaries.
+            </div>
         </div>
     `;
 }
