@@ -147,6 +147,23 @@ function loadProjects() {
 
     const projects = [
         {
+            title: "Yarru: Math & Puzzle Games",
+            category: "Independent Project • Live App Showcase",
+            status: "Launched • Play Store",
+            statusClass: "status-launched",
+            isFeatured: true,
+            description: "End-to-end solo Android release built, published, monetized, and promoted—demonstrating full-cycle product execution from architecture to Play Console release.",
+            highlights: [
+                "<strong>Architecture & Performance:</strong> Clean Kotlin/Android implementation, smooth gameplay loop",
+                "<strong>Monetization:</strong> AdMob integration & In-App Purchase (IAP) / Billing flow",
+                "<strong>Release & Growth:</strong> Google Play Console publishing + Meta Ads (App Promotion) campaign setup"
+            ],
+            tags: ["Kotlin", "Jetpack Compose", "AdMob", "Google Play Billing", "Meta Ads"],
+            linkText: "View on Google Play",
+            // TODO: Replace with your live Play Store URL if changed from https://play.google.com/store/apps/details?id=com.mathez&hl=en_IN
+            linkUrl: "https://play.google.com/store/apps/details?id=com.mathez&hl=en_IN"
+        },
+        {
             title: "Streamify",
             category: "Professional Work",
             status: "Launched • Play Store",
@@ -175,21 +192,11 @@ function loadProjects() {
             tags: ["Kotlin", "Jetpack Compose", "MVVM", "Google Play"],
             linkText: "View on Google Play",
             linkUrl: "https://play.google.com/store/apps/details?id=app.mytalenthunt.com&hl=en_IN"
-        },
-        {
-            title: "Puzzle World (Mathez)",
-            category: "Independent Project",
-            status: "Launched • Play Store",
-            statusClass: "status-launched",
-            description: "An interactive puzzle and mathematical problem-solving game independently built and launched on the Google Play Store using Clean Architecture and Jetpack Compose.",
-            tags: ["Kotlin", "Jetpack Compose", "Clean Architecture", "Google Play"],
-            linkText: "View on Google Play",
-            linkUrl: "https://play.google.com/store/apps/details?id=com.mathez&hl=en_IN"
         }
     ];
 
     projectsGrid.innerHTML = projects.map(p => `
-        <div class="project-card">
+        <div class="project-card ${p.isFeatured ? 'project-card-featured' : ''}">
             <div>
                 <div class="project-header">
                     <div>
@@ -199,11 +206,23 @@ function loadProjects() {
                     <span class="project-status ${p.statusClass}">${p.status}</span>
                 </div>
                 <p class="project-desc">${p.description}</p>
+                ${p.highlights ? `
+                    <ul class="project-highlights">
+                        ${p.highlights.map(h => `<li>⚡ ${h}</li>`).join('')}
+                    </ul>
+                ` : ''}
+                ${p.isFeatured ? `
+                    <!-- Live Yarru Showcase Banner Image -->
+                    <div class="yarru-media-container">
+                        <img src="./assets/yarru-banner.webp" alt="Yarru: Math &amp; Puzzle Games Feature Banner" class="yarru-banner-img" onerror="this.style.display='none';" />
+                    </div>
+                ` : ''}
                 <div class="project-tags">
                     ${p.tags.map(tag => `<span class="project-tag">${tag}</span>`).join('')}
                 </div>
             </div>
             <div class="project-footer">
+                <!-- TODO: Replace linkUrl if needed (current: ${p.linkUrl}) -->
                 <a href="${p.linkUrl}" target="_blank" class="project-link">${p.linkText} →</a>
             </div>
         </div>

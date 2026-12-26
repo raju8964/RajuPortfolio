@@ -136,6 +136,90 @@
     gap: 10px;
 }
 
+/* Featured Live App Showcase Card Styling */
+.project-card-featured {
+    border-color: rgba(88, 166, 255, 0.4);
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, rgba(13, 17, 23, 0.9) 100%);
+}
+
+.project-highlights {
+    list-style: none;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.project-highlights li {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.project-highlights li strong {
+    color: var(--text-primary);
+}
+
+/* Yarru Media Showcase Banner */
+.yarru-media-container {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.yarru-banner-img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    transition: var(--transition);
+}
+
+.yarru-banner-img:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-2px);
+}
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.yarru-gallery-img:hover {
+    border-color: var(--accent-blue);
+    transform: scale(1.02);
+}
+
+/* Gameplay GIF / Screenshot Placeholder Frame */
+.media-preview-placeholder {
+    width: 100%;
+    height: 140px;
+    background-color: var(--bg-primary);
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    transition: var(--transition);
+}
+
+.media-preview-placeholder:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+@media (min-width: 769px) {
+    .project-card-featured {
+        grid-column: span 2;
+    }
+}
+
 @media (max-width: 768px) {
     .projects-grid {
         grid-template-columns: 1fr;
