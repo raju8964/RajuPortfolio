@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services, FAQ & Async Intake | Raju Manjhi</title>
+    <meta name="description" content="Fixed-scope consulting sprints, BLE/IoT hardware audits, Play Store rescue, monetization sprints, and FAQ for Raju Manjhi, Senior Android Engineer.">
+
+    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/experience.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/case-studies.css">
+    <link rel="stylesheet" href="css/services.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/faq.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+
+<body>
+
+    <!-- Dynamic Header Component -->
+    <div id="header"></div>
+
+    <main>
+        <!-- Services Section Header -->
+        <section class="hero-section" style="padding: 60px 0 40px; background-color: var(--bg-primary);">
+            <div class="hero-container">
+                <div class="hero-content" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <div class="hero-badge" style="display: inline-flex;">
+                        RAJU MANJHI • SENIOR ANDROID ENGINEER
+                    </div>
+                    <h1 class="hero-title" style="font-size: clamp(2rem, 3vw, 2.75rem);">
+                        Freelance Consulting Services, <span>FAQ & Async Intake</span>
+                    </h1>
+                    <p class="hero-subtitle" style="margin: 0 auto 1.5rem; text-align: center;">
+                        Targeted engineering sprints, BLE/IoT hardware audits, Play Store rescue, monetization setup, and FAQs.
+                    </p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="index.html#home" class="btn-secondary">← Back to Portfolio Home</a>
+                        <a href="#intake" class="btn-primary">Async Intake Form</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fixed-Scope Consulting Sprints & Core Capabilities -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Hire & Collaborate</span>
+                    <h2 class="section-title">Fixed-Scope Consulting Sprints</h2>
+                </div>
+                <div id="services-container"></div>
+            </div>
+        </section>
+
+        <!-- Async Intake Checklist Section -->
+        <section id="intake" class="contact-section" style="padding: 64px 0; background-color: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+            <div class="container">
+                <div class="contact-content" style="max-width: 850px; margin: 0 auto;">
+                    <div class="section-header">
+                        <span class="section-tag">Project Kickoff</span>
+                        <h2 class="section-title">Async Intake Checklist</h2>
+                    </div>
+                    <p class="contact-description">
+                        Copy and paste this checklist into your email or inquiry for rapid scope alignment and turnaround estimates:
+                    </p>
+
+                    <!-- Async Intake Format Box -->
+                    <div class="async-intake-card">
+                        <div class="async-intake-header">
+                            <h3 class="async-intake-title">📋 Async Intake Format</h3>
+                            <button id="copyChecklistBtn" class="btn-secondary" style="padding: 6px 14px; font-size: 0.8rem;">Copy Checklist</button>
+                        </div>
+                        <p class="async-intake-desc">
+                            Provide your project details using the template below:
+                        </p>
+                        <pre class="async-intake-code" id="asyncChecklistText">[ ] App / SDK Name & Repository Stack:
+[ ] Issue / Feature Goal:
+[ ] Play Console & Production Status:
+[ ] Monetization Setup (AdMob / IAP / Billing):
+[ ] Target Timeline:
+[ ] Estimated Budget / Engagement Scope:</pre>
+                        <div class="async-note">
+                            💡 <strong>Async Communication Note:</strong> Share written specs, logs, or a walkthrough video for a fast estimate. Live calls are available once requirements are aligned.
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <a href="mailto:developapp89@gmail.com" class="btn-primary" style="padding: 12px 28px; font-size: 1rem;">Send Email with Spec →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI, MCP & Monetization -->
+        <section class="services-section" style="background-color: var(--bg-primary);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Tooling & Capabilities</span>
+                    <h2 class="section-title">AI Workflows & Play Publishing</h2>
+                </div>
+                <div id="aimonetization-container"></div>
+            </div>
+        </section>
+
+        <!-- Frequently Asked Questions -->
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <div class="faq-header">
+                    <span class="section-tag" style="margin-bottom: 0.25rem;">Got Questions?</span>
+                    <h2 class="faq-title"><span>❓</span> Frequently Asked Questions</h2>
+                </div>
+                <div id="faq-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Dynamic Footer Component -->
+    <div id="footer"></div>
+
+    <!-- JavaScript Files -->
+    <script src="js/components.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

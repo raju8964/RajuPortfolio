@@ -13,31 +13,35 @@ document.addEventListener("DOMContentLoaded", () => {
     loadFaq();
     loadFooter();
 
-    // Setup Copy Checklist for Contact Section
+    // Setup Copy Checklist for Contact & Intake Section
     setupCopyChecklist();
 
     // Scroll Spy for Active Navigation Links
     const sections = document.querySelectorAll("section[id], div[id]");
     const navLinks = document.querySelectorAll(".nav-link");
 
-    window.addEventListener("scroll", () => {
-        let scrollY = window.pageYOffset;
+    if (sections.length > 0 && navLinks.length > 0) {
+        window.addEventListener("scroll", () => {
+            let scrollY = window.pageYOffset;
 
-        sections.forEach(section => {
-            const sectionHeight = section.offsetHeight;
-            const sectionTop = section.offsetTop - 100;
-            const sectionId = section.getAttribute("id");
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute("id");
 
-            if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                navLinks.forEach(link => {
-                    link.classList.remove("active");
-                    if (link.getAttribute("href") === `#${sectionId}`) {
-                        link.classList.add("active");
-                    }
-                });
-            }
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        const href = link.getAttribute("href");
+                        if (href === `#${sectionId}` || href === `index.html#${sectionId}`) {
+                            link.classList.add("active");
+                        } else if (href && !href.startsWith("http")) {
+                            link.classList.remove("active");
+                        }
+                    });
+                }
+            });
         });
-    });
+    }
 
     console.log("Raju Portfolio Initialized Successfully - Senior Android Engineer");
 });
