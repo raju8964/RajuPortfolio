@@ -2,29 +2,36 @@
    Reusable Components Generator & Dynamic Renderers
    ========================================== */
 
+// Helper to resolve links whether on index.html or services.html
+function getLinkPrefix() {
+    const path = window.location.pathname;
+    return path.endsWith("services.html") ? "index.html" : "";
+}
+
 // Load Header Component
 function loadHeader() {
     const headerContainer = document.getElementById("header");
     if (!headerContainer) return;
 
+    const prefix = getLinkPrefix();
+
     headerContainer.innerHTML = `
         <header class="site-header">
             <div class="header-container">
-                <a href="#home" class="logo">RAJU<span>.ANDROID</span></a>
+                <a href="${prefix}#home" class="logo">RAJU<span>.ANDROID</span></a>
                 <nav class="nav-menu" id="navMenu">
-                    <a href="#home" class="nav-link active">Home</a>
-                    <a href="#about" class="nav-link">About</a>
-                    <a href="#experience" class="nav-link">Experience</a>
-                    <a href="#projects" class="nav-link">Projects</a>
-                    <a href="#case-studies" class="nav-link">Case Studies</a>
-                    <a href="#services" class="nav-link">Services</a>
-                    <a href="#faq" class="nav-link">FAQ</a>
-                    <a href="#contact" class="nav-link">Contact</a>
+                    <a href="${prefix}#home" class="nav-link">Home</a>
+                    <a href="${prefix}#about" class="nav-link">About</a>
+                    <a href="${prefix}#experience" class="nav-link">Experience</a>
+                    <a href="${prefix}#projects" class="nav-link">Projects</a>
+                    <a href="${prefix}#case-studies" class="nav-link">Case Studies</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="${prefix}#contact" class="nav-link">Contact</a>
                 </nav>
                 <div class="header-actions-desktop">
                     <a href="https://github.com/raju8964" target="_blank" class="header-social-btn" aria-label="GitHub">GitHub</a>
                     <a href="https://drive.google.com/file/d/1r5TA0wpN_i-4z2NoOBwceH4_F2Qdtjz-/view?usp=sharing" target="_blank" class="header-social-btn" title="View Resume">📄 Resume</a>
-                    <a href="#contact" class="btn-primary" style="padding: 8px 16px; font-size: 0.85rem;">Hire Me</a>
+                    <a href="${prefix}#contact" class="btn-primary" style="padding: 8px 16px; font-size: 0.85rem;">Contact Me</a>
                 </div>
                 <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
                     <span></span>
@@ -60,58 +67,79 @@ function loadFooter() {
     const footerContainer = document.getElementById("footer");
     if (!footerContainer) return;
 
+    const prefix = getLinkPrefix();
+
     footerContainer.innerHTML = `
         <footer class="site-footer">
             <div class="footer-container">
                 <div class="footer-logo">RAJU<span>.ANDROID</span></div>
-                <p class="footer-text">© ${new Date().getFullYear()} Raju Manjhi. Senior Android Engineer (6+ Years). Specializing in Kotlin, Jetpack Compose, Clean Architecture & IoT Hardware Integration.</p>
+                <p class="footer-text">© ${new Date().getFullYear()} Raju Manjhi. Senior Android Engineer (6+ Years), Chandigarh, India. Strong in Kotlin, Java, hardware integration, debugging and root cause analysis.</p>
                 <ul class="footer-links">
-                    <li><a href="#home" class="footer-link">Home</a></li>
-                    <li><a href="#about" class="footer-link">About</a></li>
-                    <li><a href="#experience" class="footer-link">Experience</a></li>
-                    <li><a href="#projects" class="footer-link">Projects</a></li>
-                    <li><a href="#case-studies" class="footer-link">Case Studies</a></li>
-                    <li><a href="#faq" class="footer-link">FAQ</a></li>
+                    <li><a href="${prefix}#home" class="footer-link">Home</a></li>
+                    <li><a href="${prefix}#about" class="footer-link">About</a></li>
+                    <li><a href="${prefix}#experience" class="footer-link">Experience</a></li>
+                    <li><a href="${prefix}#projects" class="footer-link">Projects</a></li>
+                    <li><a href="${prefix}#case-studies" class="footer-link">Case Studies</a></li>
+                    <li><a href="services.html" class="footer-link">Services & FAQ</a></li>
                     <li><a href="https://github.com/raju8964" target="_blank" class="footer-link">GitHub</a></li>
-                    <li><a href="#contact" class="footer-link">Contact</a></li>
+                    <li><a href="${prefix}#contact" class="footer-link">Contact</a></li>
                 </ul>
             </div>
         </footer>
     `;
 }
 
-// Load Experience Timeline Component
+// Load Experience Timeline Component (Exact CV Match)
 function loadExperience() {
     const container = document.getElementById("experience-container");
     if (!container) return;
 
     const experiences = [
         {
-            role: "Senior Android Engineer",
-            company: "Enterprise Mobile Solutions (HP Sprocket, Kodak & Photobooth Projects)",
-            date: "2021 — Present",
-            description: "Contributing to architectural design, complex hardware integration, root-cause debugging, and performance optimization for mission-critical enterprise applications.",
+            role: "Android Developer",
+            company: "CAPlus Tech Pvt. Ltd.",
+            date: "Jul 2025 – Dec 2026",
+            description: "HP Sprocket & Kodak Step Print",
             responsibilities: [
-                "Contributed to production applications including HP Sprocket, Kodak, and Photobooth systems, ensuring high performance, low latency, and robust hardware reliability.",
-                "Multi-printer lifecycle management: Investigated and fixed printer switching crashes caused by improper cleanup and lingering references of previous printer instances.",
-                "Firmware update reliability: Investigated and resolved critical issues involving overlapping printer communication protocols during OTA firmware transfers.",
-                "Printer discovery optimization: Improved Bluetooth printer discovery and background pairing by optimizing concurrent searches and thread/resource management.",
-                "Mentored engineering peers, established robust MVVM and Clean Architecture patterns, and conducted profiling to eliminate ANRs and memory leaks."
+                "Added text and colour editing, collage and pre-cut image printing.",
+                "Integrated new printer models, Bluetooth printing workflows and error handling.",
+                "Fixed printer-switching crashes caused by improper cleanup of old printer instances.",
+                "Fixed firmware update failures caused by overlapping printer protocols.",
+                "Improved printer discovery and background pairing with multithreading."
             ],
-            tags: ["Kotlin", "Jetpack Compose", "MVVM", "Clean Architecture", "Bluetooth LE / Classic", "IoT", "Coroutines & Flow"]
+            tags: ["Kotlin", "Java", "Android SDK", "Bluetooth LE", "Hardware Integration", "Coroutines & Flow", "Multithreading"]
         },
         {
-            role: "Android Developer",
-            company: "Mobile Software & Product Engineering (Streamify & MyTalent Hunt)",
-            date: "2018 — 2021",
-            description: "Designed, developed, and published scalable production applications with custom UI flows, local persistence, and RESTful APIs.",
+            role: "Mobile App Developer",
+            company: "CS Soft Solutions",
+            date: "Nov 2023 – Apr 2025",
+            description: "OTT apps: video streaming, REST APIs, Firebase real-time sync.",
             responsibilities: [
-                "Contributed to the development and publishing of Streamify and MyTalent Hunt on the Google Play Store.",
-                "Implemented end-to-end features using Kotlin and Java adhering to material design guidelines and lifecycle best practices.",
-                "Integrated Firebase services (Auth, Firestore, Cloud Messaging) and robust RESTful backends.",
-                "Optimized local caching with Room database and ensured seamless responsiveness across mobile and tablet form factors."
+                "OTT apps: video streaming, REST APIs, Firebase real-time sync.",
+                "Mentored 6 junior developers and did code reviews.",
+                "Worked on CI/CD, debugging and performance."
             ],
-            tags: ["Kotlin", "Java", "Android SDK", "Room Database", "Firebase", "REST APIs", "Hilt/Dagger"]
+            tags: ["Kotlin", "Java", "Android SDK", "OTT / Video Streaming", "Firebase", "REST APIs", "CI/CD", "Mentorship"]
+        },
+        {
+            role: "Android Application Developer",
+            company: "33 Infotech",
+            date: "Jan 2020 – Nov 2023",
+            description: "Kotlin and Java apps, Firebase, API integration, testing, Play Store release.",
+            responsibilities: [
+                "Kotlin and Java apps, Firebase, API integration, testing, Play Store release."
+            ],
+            tags: ["Kotlin", "Java", "Android SDK", "Firebase", "REST APIs", "Unit Testing", "Play Store Release"]
+        },
+        {
+            role: "Internship",
+            company: "Clue Corporation",
+            date: "Aug 2018 – Apr 2019",
+            description: "Online voting system.",
+            responsibilities: [
+                "Contributed to an online voting system project."
+            ],
+            tags: ["Android", "Internship", "Voting System"]
         }
     ];
 
@@ -142,58 +170,71 @@ function loadExperience() {
     `;
 }
 
-// Load Project Cards Component
+// Load Project Cards Component (Exact CV Match)
 function loadProjects() {
     const projectsGrid = document.getElementById("projects-grid");
     if (!projectsGrid) return;
 
     const projects = [
         {
-            title: "Yarru: Math & Puzzle Games",
-            category: "Independent Project • Live App Showcase",
-            status: "Launched • Play Store",
-            statusClass: "status-launched",
-            isFeatured: true,
-            description: "End-to-end solo Android release built, published, monetized, and promoted—demonstrating full-cycle product execution from architecture to Play Console release.",
-            highlights: [
-                "<strong>Architecture & Performance:</strong> Clean Kotlin/Android implementation, smooth gameplay loop",
-                "<strong>Monetization:</strong> AdMob integration & In-App Purchase (IAP) / Billing flow",
-                "<strong>Release & Growth:</strong> Google Play Console publishing + Meta Ads (App Promotion) campaign setup"
-            ],
-            tags: ["Kotlin", "Jetpack Compose", "AdMob", "Google Play Billing", "Meta Ads"],
-            linkText: "View on Google Play",
-            // TODO: Replace with your live Play Store URL if changed from https://play.google.com/store/apps/details?id=com.mathez&hl=en_IN
-            linkUrl: "https://play.google.com/store/apps/details?id=com.mathez&hl=en_IN"
-        },
-        {
-            title: "Streamify",
+            title: "HP Sprocket & Kodak Step Print",
             category: "Professional Work",
-            status: "Launched • Play Store",
-            statusClass: "status-launched",
-            description: "A media streaming and playback application launched on the Google Play Store. Contributed to robust media handling, responsive state management, and seamless UI navigation.",
-            tags: ["Kotlin", "Jetpack Compose", "Media Player", "Google Play"],
-            linkText: "View on Google Play",
-            linkUrl: "https://play.google.com/store/apps/details?id=com.streamefy&hl=en_IN"
-        },
-        {
-            title: "HP Sprocket",
-            category: "Professional Work",
-            status: "Enterprise • Play Store",
+            date: "2025 – 2026",
+            status: "Production App",
             statusClass: "status-enterprise",
-            description: "Official HP Sprocket mobile application for instant photo printing. Contributed to Bluetooth hardware connectivity, peripheral device pairing, and multi-printer lifecycle stability.",
-            tags: ["Android SDK", "Bluetooth LE", "Hardware Integration", "HP Enterprise"],
+            description: "Printer application covering Print flow, Hardware communication flow, and Firmware updates flow.",
+            highlights: [
+                "<strong>Print flow:</strong> Added text and colour editing, collage and pre-cut image printing",
+                "<strong>Hardware communication flow:</strong> Integrated new printer models, Bluetooth printing workflows and error handling. Improved printer discovery and background pairing with multithreading",
+                "<strong>Firmware updates flow:</strong> Fixed firmware update failures caused by overlapping printer protocols"
+            ],
+            tags: ["Android SDK", "Bluetooth LE", "Hardware Integration", "Coroutines & Flow"],
             linkText: "View on Google Play",
             linkUrl: "https://play.google.com/store/apps/details?id=com.hp.impulse.sprocket&hl=en_IN"
         },
         {
-            title: "MyTalent Hunt",
-            category: "Professional Work",
+            title: "Streamefy",
+            category: "Professional Work • OTT App",
+            date: "Dec 2024 – Feb 2025",
             status: "Launched • Play Store",
             statusClass: "status-launched",
-            description: "A talent discovery and showcase platform successfully published on the Google Play Store. Contributed to feature implementation, REST API integration, and responsive mobile architecture.",
-            tags: ["Kotlin", "Jetpack Compose", "MVVM", "Google Play"],
+            description: "OTT app with adaptive video quality, resume playback, API and Firebase sync.",
+            highlights: [
+                "<strong>Features:</strong> Adaptive video quality and resume playback",
+                "<strong>Sync:</strong> API and Firebase real-time sync"
+            ],
+            tags: ["Kotlin", "Android SDK", "OTT / Video Streaming", "REST APIs", "Firebase"],
+            linkText: "View on Google Play",
+            linkUrl: "https://play.google.com/store/apps/details?id=com.streamefy&hl=en_IN"
+        },
+        {
+            title: "My Talent Hunt",
+            category: "Professional Work • Social App",
+            date: "May 2020 – Jun 2022",
+            status: "Launched • Play Store",
+            statusClass: "status-launched",
+            description: "Social platform where users join contests by uploading videos.",
+            highlights: [
+                "<strong>Social & Contests:</strong> Social platform where users join contests by uploading videos"
+            ],
+            tags: ["Kotlin", "Java", "Android SDK", "Firebase", "REST APIs"],
             linkText: "View on Google Play",
             linkUrl: "https://play.google.com/store/apps/details?id=app.mytalenthunt.com&hl=en_IN"
+        },
+        {
+            title: "Yarru: Math & Puzzle Games",
+            category: "Independent Project • Live Play Store Game",
+            status: "Launched • Play Store",
+            statusClass: "status-launched",
+            isFeatured: true,
+            description: "My own live Play Store game with AdMob and In-App Purchase.",
+            highlights: [
+                "<strong>Monetization:</strong> Integrated AdMob and In-App Purchase (IAP)",
+                "<strong>Product Execution:</strong> Own live Play Store game release"
+            ],
+            tags: ["Kotlin", "Jetpack Compose", "AdMob", "In-App Purchase", "Google Play"],
+            linkText: "View on Google Play",
+            linkUrl: "https://play.google.com/store/apps/details?id=com.mathez&hl=en_IN"
         }
     ];
 
@@ -202,7 +243,7 @@ function loadProjects() {
             <div>
                 <div class="project-header">
                     <div>
-                        <span style="font-size: 0.75rem; color: var(--accent-blue); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px;">${p.category}</span>
+                        <span style="font-size: 0.75rem; color: var(--accent-blue); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px;">${p.category} ${p.date ? '• ' + p.date : ''}</span>
                         <h3 class="project-title">${p.title}</h3>
                     </div>
                     <span class="project-status ${p.statusClass}">${p.status}</span>
@@ -223,49 +264,50 @@ function loadProjects() {
                     ${p.tags.map(tag => `<span class="project-tag">${tag}</span>`).join('')}
                 </div>
             </div>
-            <div class="project-footer">
-                <!-- TODO: Replace linkUrl if needed (current: ${p.linkUrl}) -->
-                <a href="${p.linkUrl}" target="_blank" class="project-link">${p.linkText} →</a>
-            </div>
+            ${p.linkUrl ? `
+                <div class="project-footer">
+                    <a href="${p.linkUrl}" target="_blank" class="project-link">${p.linkText} →</a>
+                </div>
+            ` : ''}
         </div>
     `).join('');
 }
 
-// Load Engineering Case Studies Component (Collapsible Accordions for One-Line Reader UX)
+// Load Engineering Case Studies Component (Strict CV Match)
 function loadCaseStudies() {
     const container = document.getElementById("case-studies-container");
     if (!container) return;
 
     const caseStudies = [
         {
-            title: "1. Multi-Printer Lifecycle Management",
-            badge: "Enterprise Architecture & Memory",
-            impactSummary: "Eliminated 100% of stale socket routing errors and reduced memory footprint by 35% during rapid multi-printer switching.",
-            problem: "Users switching between multiple Bluetooth printers in rapid succession experienced intermittent print failures, command routing to stale hardware sockets, and memory leaks.",
-            investigation: "Traced Bluetooth connection lifecycles across view models and background services. Heap dumps revealed lingering references to old BluetoothSocket and peripheral GATT client instances that were never explicitly disconnected or cleared.",
-            rootCause: "Lack of centralized connection state management; previous socket instances remained active in memory and retained active output stream references even after UI navigation away from the printer setup screen.",
-            solution: "Designed a Singleton Bluetooth Manager wrapping a Coroutine-scoped state machine. Implemented strict resource cleanup lifecycle hooks (close() on BluetoothSocket, unregisterReceiver for discovery) and atomic state resetting before establishing new peripheral handshakes.",
-            result: "Eliminated 100% of stale socket routing errors, reduced memory footprint by 35% during multi-printer sessions, and achieved rock-solid connection reliability."
+            title: "1. Multi-Printer Lifecycle Management (HP Sprocket & Kodak Step Print)",
+            badge: "Printer Cleanup & Lifecycle",
+            impactSummary: "Resolved the printer-switching crashes.",
+            problem: "Fixed printer-switching crashes caused by improper cleanup of old printer instances.",
+            investigation: "Traced Bluetooth connection lifecycles across background services to find lingering references to old printer instances.",
+            rootCause: "Improper cleanup of old printer instances when switching printers.",
+            solution: "Implemented explicit resource cleanup lifecycle hooks (closing sockets, unregistering receivers) and atomic connection state resetting before establishing new printer handshakes.",
+            result: "Resolved the printer-switching crashes."
         },
         {
             title: "2. Firmware Update Protocol Overlap Prevention",
-            badge: "Concurrency & Hardware Protocols",
-            impactSummary: "Achieved 100% reliable OTA firmware transfers across thousands of enterprise devices by preventing packet collisions.",
-            problem: "During over-the-air (OTA) firmware updates on IoT peripherals, concurrent status polling and command packets clashed with flashing data blocks, leading to dropped frames and bricked update states.",
-            investigation: "Analyzed packet logs and coroutine dispatcher traces. Discovered race conditions where periodic background status queries were dispatched on Dispatchers.IO simultaneously with heavy chunked binary write streams.",
-            rootCause: "Unsynchronized execution queues between background monitoring workers and active firmware transfer coroutines sharing the same Bluetooth GATT characteristic channel without mutual exclusion.",
-            solution: "Introduced a coroutine Mutex-backed serial command dispatcher (Channel and Actor pattern) with priority queueing. Suspended all non-critical heartbeat polls and status queries automatically during active firmware transmission phases.",
-            result: "Flawless OTA firmware updates with zero protocol collisions, successfully deployed across thousands of production enterprise devices."
+            badge: "Firmware Protocol Sync",
+            impactSummary: "Fixed firmware update failures caused by overlapping printer protocols.",
+            problem: "Fixed firmware update failures caused by overlapping printer protocols.",
+            investigation: "Analyzed hardware logs during over-the-air firmware transfers.",
+            rootCause: "Overlapping printer protocols sharing the hardware communication channel.",
+            solution: "Introduced synchronized execution queues suspending background status polling during active firmware transmission.",
+            result: "Fixed firmware update failures caused by overlapping printer protocols."
         },
         {
-            title: "3. Printer Discovery & Background Pairing Optimization",
-            badge: "Performance & Thread Management",
-            impactSummary: "Reduced peripheral discovery time from 12s to under 2.5s and eliminated 100% of main-thread UI jank/ANRs.",
-            problem: "Initial Bluetooth peripheral discovery scan took up to 12 seconds, freezing UI thread responsiveness and causing ANRs on lower-end tablet hardware.",
-            investigation: "Profiled CPU and thread activity using Android Studio Profiler. Discovered synchronous BluetoothAdapter.startDiscovery() calls blocking the main thread alongside exhaustive, unindexed service UUID matching loops.",
-            rootCause: "Heavy blocking discovery routines executed on main-thread callbacks, combined with redundant object allocations during continuous broadcast receiver iterations.",
-            solution: "Migrated discovery to dedicated background coroutine dispatchers using Flow-based reactive scanning filters. Implemented intelligent caching of known paired devices and early cancellation of active discovery scans upon first successful match.",
-            result: "Reduced discovery time from 12 seconds to under 2.5 seconds, completely eliminated UI jank/ANRs, and improved battery efficiency during scanning."
+            title: "3. Printer Discovery & Background Pairing",
+            badge: "Multithreaded Pairing",
+            impactSummary: "Improved printer discovery and background pairing with multithreading.",
+            problem: "Printer discovery and background pairing required performance optimization.",
+            investigation: "Profiled device scanning and thread scheduling during discovery routines.",
+            rootCause: "Synchronous discovery execution on main thread callbacks.",
+            solution: "Migrated discovery and pairing routines to dedicated background coroutine dispatchers using multithreading.",
+            result: "Improved printer discovery and background pairing with multithreading."
         }
     ];
 
@@ -323,24 +365,24 @@ function loadServices() {
     const fixedScopeSprints = [
         {
             icon: "🔌",
-            title: "BLE / IoT & Hardware Reliability Audit",
+            title: "BLE / IoT & Hardware Audit",
             tag: "Scope-based / 3-5 days",
-            description: "Async diagnostic and code review covering pairing stability, firmware lifecycle management, and log review for connected hardware.",
+            description: "Code review covering printer & BLE pairing stability, firmware lifecycle management, and log review for connected hardware.",
             features: [
                 "Bluetooth pairing & reconnection logic audit",
                 "Firmware lifecycle & OTA update review",
                 "Bluetooth packet & Logcat diagnostic analysis",
-                "Async PR review & architecture recommendations"
+                "PR review & architecture recommendations"
             ]
         },
         {
             icon: "🚨",
             title: "Play Store Rescue & Release Fix",
             tag: "Fixed-scope / 3-7 days",
-            description: "Rapid triage and remediation for release-blocking crashes, Play Console policy rejections, and Google Play Billing updates.",
+            description: "Triage and remediation for release-blocking crashes, Play Console policy rejections, and Google Play Billing updates.",
             features: [
-                "ANR & critical production crash stack trace triage",
-                "Google Play Billing SDK version migration & verification",
+                "ANR & production crash stack trace triage",
+                "Google Play Billing SDK version migration",
                 "Policy compliance & rejection remediation",
                 "ProGuard/R8 obfuscation & release build sanity check"
             ]
@@ -403,7 +445,7 @@ function loadServices() {
                     ⚡ Fixed-Scope Consulting Sprints
                 </h3>
                 <p style="color: var(--text-secondary); font-size: 0.95rem; max-width: 800px; line-height: 1.6;">
-                    Targeted, rapid-turnaround engineering sprints delivered asynchronously with zero meeting overhead. Ideal for urgent fixes, audits, and release blockers.
+                    Targeted engineering sprints delivered asynchronously. Ideal for urgent fixes, audits, and release blockers.
                 </p>
             </div>
             <div class="services-grid">
@@ -420,7 +462,7 @@ function loadServices() {
                                 ${s.features.map(f => `<li>${f}</li>`).join('')}
                             </ul>
                         </div>
-                        <a href="#contact" class="btn-secondary" style="width: 100%; text-align: center; margin-top: 1rem;">Book Sprint</a>
+                        <a href="#intake" class="btn-secondary" style="width: 100%; text-align: center; margin-top: 1rem;">Book Sprint</a>
                     </div>
                 `).join('')}
             </div>
@@ -447,7 +489,7 @@ function loadServices() {
                                 ${s.features.map(f => `<li>${f}</li>`).join('')}
                             </ul>
                         </div>
-                        <a href="#contact" class="btn-secondary" style="width: 100%; text-align: center; margin-top: 1rem;">Inquire Now</a>
+                        <a href="#intake" class="btn-secondary" style="width: 100%; text-align: center; margin-top: 1rem;">Inquire Now</a>
                     </div>
                 `).join('')}
             </div>
@@ -471,33 +513,26 @@ function loadAiMonetization() {
     container.innerHTML = `
         <div class="dual-grid">
             <div class="info-card">
-                <h3>🤖 AI, Model Context Protocol (MCP) & LLMs</h3>
+                <h3>🤖 AI & MCP Tools</h3>
                 <p>
-                    Leveraging advanced AI-assisted engineering workflows and Model Context Protocol (MCP) integrations to accelerate system design, automate boilerplate generation, and perform rigorous static code analysis.
-                </p>
-                <p>
-                    Experienced in integrating large language models and on-device AI capabilities into mobile applications, ensuring secure prompt handling, efficient token management, and responsive asynchronous streams.
+                    Using Cursor, OpenAI Codex, and Model Context Protocol (MCP) integrations to accelerate development, code review, and static analysis.
                 </p>
                 <div class="project-tags" style="margin-top: 1rem;">
-                    <span class="project-tag">AI Prompt Engineering</span>
-                    <span class="project-tag">MCP Workflows</span>
-                    <span class="project-tag">LLM API Integration</span>
-                    <span class="project-tag">Asynchronous Streams</span>
+                    <span class="project-tag">Cursor</span>
+                    <span class="project-tag">OpenAI Codex</span>
+                    <span class="project-tag">MCP</span>
                 </div>
             </div>
             <div class="info-card">
-                <h3>🚀 Google Play Publishing & Optimization</h3>
+                <h3>🚀 Google Play Publishing & Monetization</h3>
                 <p>
-                    Proven expertise in preparing, testing, and successfully publishing production-grade applications on the Google Play Console.
-                </p>
-                <p>
-                    Skilled in setting up ProGuard/R8 code obfuscation, App Bundle (AAB) optimization, Firebase Crashlytics telemetry, in-app purchases, and strict compliance with Google Play Store policies.
+                    Building, publishing, and monetizing applications on the Google Play Store using AdMob, In-App Purchase (IAP), and Play Console release workflows.
                 </p>
                 <div class="project-tags" style="margin-top: 1rem;">
                     <span class="project-tag">Google Play Console</span>
-                    <span class="project-tag">R8 / ProGuard</span>
-                    <span class="project-tag">Firebase Crashlytics</span>
-                    <span class="project-tag">AAB Optimization</span>
+                    <span class="project-tag">AdMob</span>
+                    <span class="project-tag">In-App Purchase</span>
+                    <span class="project-tag">Play Store Release</span>
                 </div>
             </div>
         </div>
@@ -512,23 +547,23 @@ function loadFaq() {
     const faqs = [
         {
             q: "How does the async-first workflow work, and are live calls available?",
-            a: "Project scoping begins asynchronously via written specs, logcat diagnostics, or quick video walkthroughs (e.g., Loom) for fast triage and turnaround. Once scope and technical requirements are aligned, live kickoff or sync calls are available as needed throughout the engagement."
+            a: "Project scoping begins asynchronously via written specs, logcat diagnostics, or quick video walkthroughs for fast triage and turnaround. Once scope and technical requirements are aligned, live kickoff or sync calls are available as needed throughout the engagement."
         },
         {
-            q: "Do you support white-label consulting and NDA agreements for agencies?",
-            a: "Yes. All white-label engineering and agency overflow work strictly respects non-disclosure agreements (NDAs) and intellectual property (IP) boundaries. Code, commit history, and documentation are delivered cleanly under your team's branding and governance."
+            q: "Do you support freelance consulting and NDA agreements?",
+            a: "Yes. All freelance engineering and overflow work strictly respects non-disclosure agreements (NDAs) and intellectual property (IP) boundaries. Code, commit history, and documentation are delivered cleanly under your team's governance."
         },
         {
-            q: "Can you handle monetization and app growth beyond core Android code?",
-            a: "Absolutely. Consulting capabilities extend beyond native Kotlin architecture to include AdMob mediation cleanup, Google Play Billing (IAP) integration, and Meta Ads (App Promotion) campaign readiness—demonstrated in full-cycle production releases like Yarru: Math & Puzzle Games."
+            q: "Can you handle monetization and Play Store releases?",
+            a: "Yes. Technical experience includes AdMob ad integration, Google Play Billing (In-App Purchase), and Play Console release management."
         },
         {
-            q: "What access or materials are required to start a Play Store Rescue or BLE Audit?",
-            a: "For Play Store Rescue, access to Play Console user roles, crash stack traces (Crashlytics/ANR logs), or repository access is requested. For BLE/IoT Audits, sample Logcat traces, peripheral GATT specs, or sample hardware units allow for immediate diagnostic reviews."
+            q: "What access or materials are required to start a Play Store Rescue or Hardware Audit?",
+            a: "For Play Store Rescue, access to Play Console user roles, crash stack traces (Crashlytics/ANR logs), or repository access is requested. For BLE/Hardware Audits, sample Logcat traces, GATT specs, or sample hardware units allow for immediate diagnostic reviews."
         },
         {
             q: "What are the typical sprint timelines and engagement formats?",
-            a: "Fixed-scope engineering sprints typically run between 3 to 7 days for targeted audits, crash triage, policy fixes, or billing updates. Retainer and team-augmentation engagements are also available for multi-week feature builds and architectural oversight."
+            a: "Fixed-scope engineering sprints typically run between 3 to 7 days for targeted audits, crash triage, policy fixes, or billing updates. Retainer engagements are also available for multi-week feature builds."
         }
     ];
 
