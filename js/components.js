@@ -113,19 +113,20 @@ function loadExperience() {
             role: "Mobile App Developer",
             company: "CS Soft Solutions",
             date: "Nov 2023 – Apr 2025",
-            description: "OTT apps: video streaming, REST APIs, Firebase real-time sync.",
+            description: "",
             responsibilities: [
+                "Worked on Streamefy for Android TV and Firestick.",
                 "OTT apps: video streaming, REST APIs, Firebase real-time sync.",
                 "Mentored 6 junior developers and did code reviews.",
                 "Worked on CI/CD, debugging and performance."
             ],
-            tags: ["Kotlin", "Java", "Android SDK", "OTT / Video Streaming", "Firebase", "REST APIs", "CI/CD", "Mentorship"]
+            tags: ["Kotlin", "Java", "Android SDK", "Android TV", "Firestick", "OTT / Video Streaming", "Firebase", "REST APIs", "CI/CD", "Mentorship"]
         },
         {
             role: "Android Application Developer",
             company: "33 Infotech",
             date: "Jan 2020 – Nov 2023",
-            description: "Kotlin and Java apps, Firebase, API integration, testing, Play Store release.",
+            description: "",
             responsibilities: [
                 "Kotlin and Java apps, Firebase, API integration, testing, Play Store release."
             ],
@@ -135,7 +136,7 @@ function loadExperience() {
             role: "Internship",
             company: "Clue Corporation",
             date: "Aug 2018 – Apr 2019",
-            description: "Online voting system.",
+            description: "",
             responsibilities: [
                 "Contributed to an online voting system project."
             ],
@@ -156,7 +157,7 @@ function loadExperience() {
                             </div>
                             <span class="timeline-date">${exp.date}</span>
                         </div>
-                        <p class="timeline-desc">${exp.description}</p>
+                        ${exp.description ? `<p class="timeline-desc">${exp.description}</p>` : ''}
                         <ul class="timeline-responsibilities">
                             ${exp.responsibilities.map(r => `<li>${r}</li>`).join('')}
                         </ul>
@@ -193,17 +194,17 @@ function loadProjects() {
             linkUrl: "https://play.google.com/store/apps/details?id=com.hp.impulse.sprocket&hl=en_IN"
         },
         {
-            title: "Streamefy",
+            title: "Streamefy (Mobile, Android TV & Firestick)",
             category: "Professional Work • OTT App",
             date: "Dec 2024 – Feb 2025",
             status: "Launched • Play Store",
             statusClass: "status-launched",
             description: "OTT app with adaptive video quality, resume playback, API and Firebase sync.",
             highlights: [
-                "<strong>Features:</strong> Adaptive video quality and resume playback",
-                "<strong>Sync:</strong> API and Firebase real-time sync"
+                "Worked on the Android TV and Firestick version of the app.",
+                "Adaptive video quality, resume playback, API and Firebase sync."
             ],
-            tags: ["Kotlin", "Android SDK", "OTT / Video Streaming", "REST APIs", "Firebase"],
+            tags: ["Kotlin", "Android SDK", "Android TV", "Firestick", "OTT / Video Streaming", "REST APIs", "Firebase"],
             linkText: "View on Google Play",
             linkUrl: "https://play.google.com/store/apps/details?id=com.streamefy&hl=en_IN"
         },
@@ -214,9 +215,7 @@ function loadProjects() {
             status: "Launched • Play Store",
             statusClass: "status-launched",
             description: "Social platform where users join contests by uploading videos.",
-            highlights: [
-                "<strong>Social & Contests:</strong> Social platform where users join contests by uploading videos"
-            ],
+            highlights: null,
             tags: ["Kotlin", "Java", "Android SDK", "Firebase", "REST APIs"],
             linkText: "View on Google Play",
             linkUrl: "https://play.google.com/store/apps/details?id=app.mytalenthunt.com&hl=en_IN"
