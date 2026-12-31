@@ -201,8 +201,7 @@ function loadProjects() {
             statusClass: "status-launched",
             description: "OTT app with adaptive video quality, resume playback, API and Firebase sync.",
             highlights: [
-                "Worked on the Android TV and Firestick version of the app.",
-                "Adaptive video quality, resume playback, API and Firebase sync."
+                "Worked on the Android TV and Firestick version of the app."
             ],
             tags: ["Kotlin", "Android SDK", "Android TV", "Firestick", "OTT / Video Streaming", "REST APIs", "Firebase"],
             linkText: "View on Google Play",
@@ -375,24 +374,36 @@ function loadServices() {
             ]
         },
         {
+            icon: "📺",
+            title: "Android TV & Firestick Apps",
+            tag: "Fixed-scope / 3-7 days",
+            description: "Feature work and bug fixes for Android TV and Firestick apps.",
+            features: [
+                "Android TV & Firestick feature development",
+                "Remote focus & D-pad navigation fixes",
+                "Video playback & streaming performance",
+                "Production bug fixes & UI optimization"
+            ]
+        },
+        {
             icon: "🚨",
             title: "Play Store Rescue & Release Fix",
             tag: "Fixed-scope / 3-7 days",
             description: "Triage and remediation for release-blocking crashes, Play Console policy rejections, and Google Play Billing updates.",
             features: [
                 "ANR & production crash stack trace triage",
-                "Google Play Billing SDK version migration",
+                "Google Play Billing integration & setup",
                 "Policy compliance & rejection remediation",
-                "ProGuard/R8 obfuscation & release build sanity check"
+                "Release build sanity check & production setup"
             ]
         },
         {
             icon: "💰",
             title: "AdMob & IAP Monetization Sprint",
             tag: "Fixed-scope / 3-5 days",
-            description: "Monetization auditing and implementation cleanup for ad mediation, in-app purchases, and entitlement verification.",
+            description: "Monetization auditing and implementation cleanup for AdMob ads, in-app purchases, and entitlement verification.",
             features: [
-                "AdMob placement & mediation waterfall cleanup",
+                "AdMob placement & ad integration cleanup",
                 "In-App Purchase (IAP) billing verification & error handling",
                 "Monetization QA checklist & entitlement validation",
                 "Ad loading state & user experience optimization"
@@ -408,8 +419,8 @@ function loadServices() {
             features: [
                 "Modern UI with Jetpack Compose",
                 "MVVM & Clean Architecture",
-                "Robust offline-first data persistence",
-                "REST API & GraphQL integration"
+                "Data persistence with Room / SQLite",
+                "REST API integration"
             ]
         },
         {
@@ -417,7 +428,7 @@ function loadServices() {
             title: "Performance & Bug Fixing",
             description: "Deep diagnostic audits to resolve memory leaks, UI jank, ANRs, and crashes in existing Android codebases.",
             features: [
-                "Profiler & LeakCanary analysis",
+                "Profiler & diagnostic analysis",
                 "ANR & crash stack trace resolution",
                 "Memory footprint reduction",
                 "Startup time optimization"
@@ -568,8 +579,8 @@ function loadFaq() {
 
     container.innerHTML = `
         <div class="faq-grid">
-            ${faqs.map((faq, index) => `
-                <details class="faq-item" ${index === 0 ? 'open' : ''}>
+            ${faqs.map(faq => `
+                <details class="faq-item">
                     <summary class="faq-question">
                         <span>${faq.q}</span>
                         <span class="faq-icon">▼</span>
